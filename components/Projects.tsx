@@ -1,0 +1,93 @@
+import React from 'react';
+import { ExternalLink } from 'lucide-react';
+import { Project } from '../types';
+
+const projects: Project[] = [
+  {
+    id: 1,
+    title: "SaaS Starter Kit",
+    description: "A multi-tenant SaaS boilerplate built with Laravel and Vue. Features include team management, Stripe subscription billing, and API authentication.",
+    tags: ["Laravel", "Vue 3", "Stripe", "MySQL"],
+    imageUrl: "https://picsum.photos/800/600?random=1",
+    demoUrl: "#"
+  },
+  {
+    id: 2,
+    title: "Inventory Manager API",
+    description: "High-performance REST API for warehousing. Handles 10k+ requests/minute with Redis caching and Dockerized deployment.",
+    tags: ["Laravel API", "Redis", "Docker", "Pest"],
+    imageUrl: "https://picsum.photos/800/600?random=2",
+    demoUrl: "#"
+  },
+  {
+    id: 3,
+    title: "Project Board",
+    description: "A Trello-like project management tool featuring drag-and-drop interfaces using Vue.js and real-time updates via Laravel Reverb.",
+    tags: ["Vue.js", "Tailwind", "WebSockets", "Pinia"],
+    imageUrl: "https://picsum.photos/800/600?random=3",
+    demoUrl: "#"
+  }
+];
+
+const Projects: React.FC = () => {
+  return (
+    <section id="projects" className="py-20 bg-white dark:bg-slate-900 transition-colors duration-300">
+      <div className="container mx-auto px-6">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-12">
+          <div className="max-w-xl">
+            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">Featured Projects</h2>
+            <p className="text-slate-600 dark:text-slate-400 text-lg">
+              A selection of SaaS products and tools I've engineered.
+            </p>
+          </div>
+          <a href="#" className="hidden md:flex items-center text-primary-600 dark:text-primary-400 font-semibold hover:text-primary-700 dark:hover:text-primary-300 mt-4 md:mt-0">
+            View Github <ExternalLink size={16} className="ml-2" />
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {projects.map((project) => (
+            <div key={project.id} className="group bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 hover:shadow-xl transition-all duration-300 flex flex-col h-full">
+              <div className="relative overflow-hidden h-48 bg-slate-100 dark:bg-slate-700">
+                <img 
+                  src={project.imageUrl} 
+                  alt={project.title} 
+                  className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <a 
+                    href={project.demoUrl}
+                    className="px-6 py-2 bg-white text-slate-900 font-bold rounded-full hover:bg-slate-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300"
+                  >
+                    Live Demo
+                  </a>
+                </div>
+              </div>
+              
+              <div className="p-6 flex flex-col flex-grow">
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">{project.title}</h3>
+                <p className="text-slate-600 dark:text-slate-400 mb-6 line-clamp-3 flex-grow">{project.description}</p>
+                
+                <div className="flex flex-wrap gap-2 mt-auto">
+                  {project.tags.map(tag => (
+                    <span key={tag} className="px-3 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-semibold rounded-full transition-colors">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        
+        <div className="mt-10 text-center md:hidden">
+          <a href="#" className="inline-flex items-center text-primary-600 dark:text-primary-400 font-semibold hover:text-primary-700 dark:hover:text-primary-300">
+            View Github <ExternalLink size={16} className="ml-2" />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Projects;
