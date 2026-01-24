@@ -66,18 +66,10 @@ const Contact: React.FC = () => {
 
     setIsSubmitting(true);
 
-    // Simulate API call
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-      setIsSuccess(true);
-      setFormData({ name: '', email: '', service: 'MVP Development', message: '' });
-    } catch (error) {
-      console.error('Submission failed', error);
-    } finally {
-      setIsSubmitting(false);
-      // Reset success message after 5 seconds
-      setTimeout(() => setIsSuccess(false), 5000);
-    }
+    // Formspree will handle the actual submission
+    // Submit the form natively after validation
+    const form = e.target as HTMLFormElement;
+    form.submit();
   };
 
   return (
@@ -103,8 +95,8 @@ const Contact: React.FC = () => {
                 </div>
                 <div>
                   <div className="text-xs text-slate-500 dark:text-slate-500 font-bold uppercase tracking-widest mb-0.5">Direct Email</div>
-                  <a href="mailto:hello@ashrafulalam.dev" className="text-base font-bold text-slate-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
-                    hello@ashrafulalam.dev
+                  <a href="mailto:ashrafulalamsajal@gmail.com" className="text-base font-bold text-slate-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                    ashrafulalamsajal@gmail.com
                   </a>
                 </div>
               </div>
@@ -115,8 +107,8 @@ const Contact: React.FC = () => {
                 </div>
                 <div>
                   <div className="text-xs text-slate-500 dark:text-slate-500 font-bold uppercase tracking-widest mb-0.5">WhatsApp</div>
-                  <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" className="text-base font-bold text-slate-900 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
-                    +1 (234) 567-890
+                  <a href="https://wa.me/8801403210557" target="_blank" rel="noopener noreferrer" className="text-base font-bold text-slate-900 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+                    +880 1403 210557
                   </a>
                 </div>
               </div>
@@ -145,6 +137,8 @@ const Contact: React.FC = () => {
           {/* Right Column: Refactored Form */}
           <div className="w-full lg:w-7/12">
             <form
+              action="https://formspree.io/f/mojeypjn"
+              method="POST"
               onSubmit={handleSubmit}
               className="bg-white dark:bg-slate-900/50 p-8 md:p-10 rounded-[2.5rem] shadow-2xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-800 relative group transition-all duration-500"
             >
@@ -169,6 +163,7 @@ const Contact: React.FC = () => {
                     <input
                       type="text"
                       id="name"
+                      name="name"
                       value={formData.name}
                       onChange={handleChange}
                       className={`w-full px-5 py-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border transition-all outline-none text-slate-900 dark:text-white shadow-sm font-medium ${errors.name
@@ -176,6 +171,7 @@ const Contact: React.FC = () => {
                         : 'border-slate-100 dark:border-slate-700/50 focus:border-primary-500 dark:focus:border-primary-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-primary-500/10'
                         }`}
                       placeholder="e.g. Elon Musk"
+                      required
                     />
                     {errors.name && (
                       <p className="absolute -bottom-6 left-1 text-[11px] text-red-500 flex items-center gap-1 font-bold italic">
@@ -188,6 +184,7 @@ const Contact: React.FC = () => {
                     <input
                       type="email"
                       id="email"
+                      name="email"
                       value={formData.email}
                       onChange={handleChange}
                       className={`w-full px-5 py-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border transition-all outline-none text-slate-900 dark:text-white shadow-sm font-medium ${errors.email
@@ -195,6 +192,7 @@ const Contact: React.FC = () => {
                         : 'border-slate-100 dark:border-slate-700/50 focus:border-primary-500 dark:focus:border-primary-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-primary-500/10'
                         }`}
                       placeholder="elon@spacex.com"
+                      required
                     />
                     {errors.email && (
                       <p className="absolute -bottom-6 left-1 text-[11px] text-red-500 flex items-center gap-1 font-bold italic">
@@ -209,6 +207,7 @@ const Contact: React.FC = () => {
                   <div className="relative">
                     <select
                       id="service"
+                      name="service"
                       value={formData.service}
                       onChange={handleChange}
                       className="w-full px-5 py-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border-slate-100 dark:border-slate-700/50 border focus:border-primary-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-primary-500/10 transition-all outline-none text-slate-900 dark:text-white appearance-none cursor-pointer shadow-sm font-medium"
@@ -227,6 +226,7 @@ const Contact: React.FC = () => {
                   <label htmlFor="message" className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-2.5 ml-1">Project Brief</label>
                   <textarea
                     id="message"
+                    name="message"
                     rows={5}
                     value={formData.message}
                     onChange={handleChange}
@@ -235,6 +235,7 @@ const Contact: React.FC = () => {
                       : 'border-slate-100 dark:border-slate-700/50 focus:border-primary-500 dark:focus:border-primary-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-primary-500/10'
                       }`}
                     placeholder="Briefly describe your goals, budget, and timeline..."
+                    required
                   ></textarea>
                   {errors.message && (
                     <p className="absolute -bottom-6 left-1 text-[11px] text-red-500 flex items-center gap-1 font-bold italic">
